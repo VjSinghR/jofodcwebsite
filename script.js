@@ -1,39 +1,66 @@
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector("#site-nav");
-const lightbox = document.querySelector("#lightbox");
-const lightboxImage = document.querySelector("#lightbox-image");
-const lightboxCaption = document.querySelector("#lightbox-caption");
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImage = lightbox ? lightbox.querySelector(".lightbox-image") : null;
+  var lightboxCaption = document.getElementById("lightbox-caption");
+  var closeButton = lightbox ? lightbox.querySelector(".lightbox-close") : null;
 
-toggle?.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-});
+  function setNavOpen(open) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    nav.classList.toggle("is-open", open);
+  }
 
-nav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle?.setAttribute("aria-expanded", "false");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      setNavOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setNavOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setNavOpen(false);
+    });
+  }
+
+  function openLightbox(button) {
+    if (!lightbox || !lightboxImage || !lightboxCaption) return;
+    var caption = button.getAttribute("data-caption") || "";
+    lightboxImage.src = button.getAttribute("data-full") || "";
+    lightboxImage.alt = caption;
+    lightboxCaption.textContent = caption;
+    if (typeof lightbox.showModal === "function") {
+      lightbox.showModal();
+    } else {
+      lightbox.setAttribute("open", "");
+    }
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function") {
+      lightbox.close();
+    } else {
+      lightbox.removeAttribute("open");
+    }
+  }
+
+  document.querySelectorAll(".gallery-open").forEach(function (button) {
+    button.addEventListener("click", function () {
+      openLightbox(button);
+    });
   });
-});
 
-function closeLightbox() {
-  lightbox.hidden = true;
-  lightboxImage.removeAttribute("src");
-}
+  if (closeButton) {
+    closeButton.addEventListener("click", closeLightbox);
+  }
 
-document.querySelectorAll(".gallery-item").forEach((item) => {
-  item.addEventListener("click", () => {
-    lightboxImage.src = item.dataset.full;
-    lightboxImage.alt = item.querySelector("img")?.alt || "";
-    lightboxCaption.textContent = item.dataset.caption || "";
-    lightbox.hidden = false;
-  });
-});
-
-document.querySelector(".lightbox-close")?.addEventListener("click", closeLightbox);
-lightbox?.addEventListener("click", (event) => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
-});
+  if (lightbox) {
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
+})();

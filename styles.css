@@ -23,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
 }
 
 body {
@@ -130,12 +131,13 @@ a:focus-visible {
 
 .hero {
   position: relative;
-  min-height: min(88vh, 42rem);
+  display: grid;
   color: var(--white);
   overflow: hidden;
 }
 
 .hero-image {
+  grid-area: 1 / 1;
   width: 100%;
   height: min(88vh, 42rem);
   object-fit: cover;
@@ -143,8 +145,8 @@ a:focus-visible {
 }
 
 .hero-overlay {
-  position: absolute;
-  inset: 0 0 3.4rem;
+  grid-area: 1 / 1;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -186,6 +188,7 @@ a:focus-visible {
 }
 
 .hero-caption {
+  grid-area: 2 / 1;
   margin: 0;
   padding: 0.7rem 1.1rem 0.9rem;
   background: var(--leaf-deep);

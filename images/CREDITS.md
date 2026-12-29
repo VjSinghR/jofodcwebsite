@@ -1,8 +1,10 @@
 # Photo credits
 
-These photographs come from Wikimedia Commons. Each file was license-checked on its Commons page before download. Originals were resized for the website (long edge up to 1600 pixels). No AI-generated images are used. No Google Maps user photos were downloaded or rehosted.
+The hero photograph, `images/hero.jpg`, was supplied for this site. Its caption names the farm and location.
 
-None of these photographs were taken on Jacobs' Organic Farm. Captions identify them as Tamil Nadu photographs or crop photographs.
+The gallery photographs come from Wikimedia Commons. Each file was license-checked on its Commons page before download. Originals were resized for the website (long edge up to 1600 pixels). No AI-generated images are used. No Google Maps user photos were downloaded or rehosted.
+
+None of the gallery photographs were taken on Jacobs' Organic Farm. Captions identify them as Tamil Nadu photographs or crop photographs.
 
 Share-alike: resized copies of CC BY-SA photographs remain under the same CC BY-SA license as the original.
 

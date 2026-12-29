@@ -1,0 +1,10 @@
+{
+  // Jacobs Organic Farm static site on Cloudflare Workers.
+  "name": "jofodcwebsite",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "."
+  },
+  // Required for `npx wrangler preview` on pull request builds.
+  "previews": {}
+}

@@ -44,7 +44,7 @@ a { color: var(--leaf); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.25rem;
+  min-height: 5rem;
 }
 .brand {
   display: flex;
@@ -56,11 +56,10 @@ a { color: var(--leaf); }
 .brand strong { display: block; font-family: var(--serif); font-size: 1.05rem; }
 .brand small { color: var(--muted); }
 .brand-logo {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
   flex-shrink: 0;
   object-fit: contain;
-  border-radius: 0.45rem;
 }
 .site-nav { display: flex; gap: 1.1rem; }
 .site-nav a {
@@ -145,8 +144,8 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .stats strong { display: block; font-family: var(--serif); font-size: 1.35rem; }
 .stats span { color: var(--muted); }
 
-.section { padding: 4.5rem 0; scroll-margin-top: 5.5rem; }
-#about, #harvest, #gallery, #visit, #contact { scroll-margin-top: 5.5rem; }
+.section { padding: 4.5rem 0; scroll-margin-top: 6rem; }
+#about, #harvest, #gallery, #visit, #contact { scroll-margin-top: 6rem; }
 .section-lead { max-width: 42rem; color: var(--muted); }
 
 .about {
@@ -294,14 +293,14 @@ blockquote footer { color: var(--muted); font-size: 0.95rem; }
 
 @media (max-width: 860px) {
   .brand-logo {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 3.25rem;
+    height: 3.25rem;
   }
   .nav-toggle { display: inline-block; }
   .site-nav {
     display: none;
     position: absolute;
-    top: 4.25rem;
+    top: 5rem;
     left: 0;
     right: 0;
     background: var(--cream);
